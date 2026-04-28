@@ -1,0 +1,431 @@
+/* ── Variables ── */
+:root {
+    --gold: #d4af37;
+    --gold-dim: rgba(212,175,55,0.2);
+    --gold-mid: rgba(212,175,55,0.5);
+    --obsidian: #111111;
+    --surface: #1a1a1a;
+    --surface-raised: #222222;
+    --text: #fdfaf3;
+    --text-muted: rgba(253,250,243,0.65);
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'EB Garamond', Georgia, serif;
+    margin: 0;
+    padding: 0;
+    background-color: #111111;
+    background-image:
+        repeating-linear-gradient(to right, #0a0a0a 0px, #1a1a1a 10px, #2a2a2a 20px, #1a1a1a 30px, #0a0a0a 40px),
+        repeating-linear-gradient(to left,  #0a0a0a 0px, #1a1a1a 10px, #2a2a2a 20px, #1a1a1a 30px, #0a0a0a 40px);
+    background-size: 80px 100%;
+    background-position: left, right;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ── Typography ── */
+h1 {
+    font-family: 'Cinzel Decorative', serif;
+    margin: 0;
+    font-size: 2.6rem;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(212,175,55,0.35), 0 2px 4px rgba(0,0,0,0.8);
+    line-height: 1.2;
+}
+
+h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.4rem;
+    letter-spacing: 2px;
+}
+
+blockquote {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-style: italic;
+}
+
+/* ── Header ── */
+header {
+    width: 100%;
+    padding: 32px 20px 28px;
+    text-align: center;
+    background: linear-gradient(180deg, #0a0a0a 0%, #151515 100%);
+    border-bottom: 1px solid var(--gold);
+    box-shadow: 0 4px 40px rgba(0,0,0,0.8), 0 1px 0 var(--gold-dim);
+}
+
+.subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 10px 0 0;
+}
+
+/* ── Nav ── */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    padding: 24px 0 20px;
+}
+
+button {
+    padding: 10px 28px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+button:hover {
+    background: var(--gold);
+    color: var(--obsidian);
+    box-shadow: 0 0 20px var(--gold-dim);
+}
+
+/* ── Layout ── */
+main {
+    width: 90%;
+    max-width: 1140px;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 60px;
+}
+
+.hidden { display: none !important; }
+
+/* ── Home Grid ── */
+#home-view {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    #home-view { grid-template-columns: repeat(4, 1fr); }
+}
+
+.god-card {
+    background: var(--surface);
+    border: 4px double var(--gold);
+    border-radius: 8px;
+    padding: 32px 14px 28px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+.god-card:hover {
+    transform: translateY(-6px);
+    background: var(--surface-raised);
+    box-shadow: 0 8px 20px var(--gold-dim), 0 0 40px var(--gold-dim);
+    border-color: var(--gold);
+}
+
+.card-symbol {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+}
+
+.card-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.3;
+}
+
+.card-analogy {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* ── God Detail View ── */
+#god-view {
+    width: 100%;
+    min-height: 400px;
+    padding: 44px;
+    border-radius: 10px;
+    border: 4px double var(--gold);
+    background: var(--surface);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.7), 0 0 60px var(--gold-dim);
+    transition: background-color 0.5s cubic-bezier(.4,0,.2,1), color 0.5s cubic-bezier(.4,0,.2,1);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+@media (min-width: 850px) {
+    #god-view { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── Text Panel ── */
+.text-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: 16px;
+}
+
+.text-content::-webkit-scrollbar { width: 6px; }
+.text-content::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 3px; }
+.text-content::-webkit-scrollbar-thumb { background: var(--gold-mid); border-radius: 3px; }
+
+#god-view h2 {
+    margin-top: 0;
+    font-size: 2.2rem;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212,175,55,0.3);
+}
+
+/* Analogy block */
+.analogy-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin: 0 0 6px;
+    opacity: 0.8;
+}
+
+.analogy-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin: 0 0 28px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--gold);
+    background: rgba(212,175,55,0.06);
+    border-radius: 0 4px 4px 0;
+}
+
+/* Quotes */
+.quotes-container { margin-bottom: 10px; }
+
+.quote-block { margin: 0 0 22px; }
+
+blockquote {
+    font-size: 1.2rem;
+    border-left: 3px solid currentColor;
+    margin: 0 0 6px;
+    padding: 6px 0 6px 18px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+.source {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    padding-left: 22px;
+    margin: 0 0 6px;
+}
+
+.quote-analysis {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    opacity: 0.7;
+    margin: 0;
+    padding-left: 22px;
+    line-height: 1.5;
+}
+
+/* ── Image Panel ── */
+.image-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-content img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 6px;
+    border: 3px double var(--gold);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 30px var(--gold-dim);
+    margin-bottom: 12px;
+}
+
+.img-fallback {
+    width: 100%;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    font-size: 90px;
+}
+
+.image-content small {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    text-align: center;
+}
+
+/* ── Modal ── */
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.82);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(6px);
+}
+
+.modal-box {
+    background: var(--surface);
+    color: var(--text);
+    border: 3px double var(--gold);
+    border-radius: 10px;
+    padding: 44px;
+    max-width: 600px;
+    width: 94%;
+    position: relative;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.8), 0 0 60px var(--gold-dim);
+    animation: fadeIn 0.35s cubic-bezier(.22,.68,0,1.2) forwards;
+}
+
+.modal-close {
+    position: absolute; top: 14px; right: 18px;
+    background: none; border: none;
+    font-size: 1.2rem; cursor: pointer;
+    color: var(--text-muted);
+    padding: 4px 8px;
+    box-shadow: none;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.modal-close:hover { background: none; color: var(--gold); border: none; box-shadow: none; }
+
+/* ── Quiz ── */
+.quiz-progress {
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin: 0 0 10px;
+    opacity: 0.8;
+}
+
+.quiz-progress-bar {
+    height: 2px;
+    background: rgba(212,175,55,0.2);
+    border-radius: 1px;
+    margin-bottom: 32px;
+}
+
+.quiz-progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 1px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 0 8px var(--gold);
+}
+
+.quiz-question {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    margin: 0 0 28px;
+    line-height: 1.6;
+    color: var(--text);
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option {
+    text-align: left;
+    padding: 15px 20px;
+    font-family: 'EB Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    background: var(--surface-raised);
+    border: 1px solid rgba(212,175,55,0.3);
+    color: var(--text);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: none;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.quiz-option:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--obsidian);
+    transform: translateX(6px);
+    box-shadow: 0 0 20px var(--gold-dim);
+}
+
+/* ── Oracle Result Banner ── */
+.oracle-result {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    padding: 16px 24px;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    margin-bottom: 0;
+    background: rgba(212,175,55,0.08);
+    color: var(--gold);
+    text-shadow: 0 0 12px var(--gold-dim);
+}
+
+/* ── Animations ── */
+.fade-in {
+    animation: fadeIn 0.5s cubic-bezier(.4,0,.2,1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
